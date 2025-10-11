@@ -100,4 +100,23 @@ class Wp_Query_Pop_Ai_Admin {
 
 	}
 
+	public function create_query_pop_menu() {
+		// Single top-level menu
+		add_menu_page(
+			'Query Pop AI',                  // Page title
+			'Query Pop AI',                  // Menu title
+			'manage_options',                // Capability
+			'query-pop-ai',                  // Menu slug
+			array($this, 'query_pop_ai_admin_page'), // Callback function
+			'dashicons-format-chat',            // Icon
+			80                               // Position
+		);
+	}
+
+	// Callback function for the single menu
+	public function query_pop_ai_admin_page() {
+		// Here you can include your tabbed UI or just a simple page
+		include_once plugin_dir_path(__FILE__) . 'partials/admin-ui/main-display.php';
+	}
+
 }
